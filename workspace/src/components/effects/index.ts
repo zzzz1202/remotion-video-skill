@@ -1,0 +1,10 @@
+export { HighlightText } from './HighlightText';
+export { PopTitle } from './PopTitle';
+export { StickerBadge } from './StickerBadge';
+export { KenBurnsMedia } from './KenBurnsMedia';
+export { KineticCaptions } from './KineticCaptions';
+export type { CaptionEntry } from './KineticCaptions';
+export { QuoteCard } from './QuoteCard';
+export { MaskReveal } from './MaskReveal';
+export { FreezeHighlight } from './FreezeHighlight';
+export { CameraMove } from './CameraMove';

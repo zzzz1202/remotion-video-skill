@@ -1,0 +1,9 @@
+# Remotion AI Video Skill & Studio Workspace
+.env
+node_modules/
+.tmp/
+out/
+dist/
+*.log
+.DS_Store
+Thumbs.db
