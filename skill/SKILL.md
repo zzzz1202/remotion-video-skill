@@ -29,6 +29,40 @@ description: 使用 Remotion（React 视频编程框架）剪辑视频、自动�
   - `@remotion/noise`、`@remotion/paths`（有机噪声微晃与 SVG 路径描边）
   - `lucide-react`（极简矢量图标）、`zod`（Schema 参数化与 Studio 调参/批量出片）
 - **本地离线音效库（`public/assets/sfx/`，合计 334 个离线 WAV，通过 `staticFile('assets/sfx/<路径>')` 调用）**：
+  - **知识口播黄金 25 强音效场景映射表（默认第一顺位，剪片优先直接选用）**：
+    - **1. 柔和切镜 / B-roll 淡入 / 章节切换**
+      - `assets/sfx/wyzowl/whooshes/whoosh-medium-soft.wav`（音量 `0.20~0.25`）：常规章节切换、B-roll 平滑切入
+      - `assets/sfx/wyzowl/swipes/swipe-medium-soft.wav`（音量 `0.18~0.22`）：侧滑进场、观点列表切换
+      - `assets/sfx/wyzowl/swishes-and-zips/swish-soft.wav`（音量 `0.18~0.22`）：轻快甩镜、画中画滑入
+      - `assets/sfx/wyzowl/reverse-whooshes/reverse-whoosh-short-soft.wav`（音量 `0.20~0.25`）：吸气拉镜、引出核心结论前奏
+    - **2. 卡片 / 奶油讲解板 / 气泡弹出**
+      - `assets/sfx/wyzowl/pops/pop-medium-in.wav`（音量 `0.22~0.28`）：奶油讲解板要点卡、标签弹出
+      - `assets/sfx/wyzowl/pops/pop-small-bubble.wav`（音量 `0.20~0.26`）：肩旁追问气泡、小图标冒出
+      - `assets/sfx/wyzowl/interface/click-tap-soft.wav`（音量 `0.20~0.25`）：顶部进度条切换、选项点亮
+      - `assets/sfx/wyzowl/appear-and-vanish/appear-materialise.wav`（音量 `0.18~0.24`）：思维模型节点/卡片优雅浮现
+    - **3. Vox 划重点 / 报刊剪报 / 白板书页**
+      - `assets/sfx/wyzowl/writing-and-drawing/writing-highlighter.wav`（音量 `0.22~0.28`）：Vox 荧光笔涂抹划重点
+      - `assets/sfx/wyzowl/writing-and-drawing/writing-marker-write.wav`（音量 `0.20~0.26`）：手绘下划线、白板批注
+      - `assets/sfx/wyzowl/foley/foley-paper-slide.wav`（音量 `0.22~0.28`）：报刊剪报拍落桌面、书页滑入
+      - `assets/sfx/wyzowl/everyday-props/props-page-turn.wav`（音量 `0.22~0.28`）：拆书翻页、案例切换
+    - **4. 拍案震屏 / 破立对比 / 金句砸入**
+      - `assets/sfx/wyzowl/impacts/impact-deep-firm.wav`（音量 `0.25~0.32`）：金句砸屏、红章定论、定格特写
+      - `assets/sfx/wyzowl/booms-and-bass/boom-hit-soft.wav`（音量 `0.22~0.30`）：破立对比重音、观点落地
+      - `assets/sfx/wyzowl/cinematic-hits/cinematic-drum-big.wav`（音量 `0.24~0.30`）：大章节开篇、宏大背景引入
+    - **5. Bento 数据跳动 / 商业谈钱**
+      - `assets/sfx/wyzowl/data/data-countup-short.wav`（音量 `0.20~0.26`）：Bento 面板数字滚动跳动
+      - `assets/sfx/wyzowl/data/data-number-land.wav`（音量 `0.22~0.28`）：最终数据定格落地
+      - `assets/sfx/wyzowl/money/money-coin-drop.wav`（音量 `0.20~0.26`）：商业、成本、收益、估值提及
+    - **6. 神转折 / 破除误区 / 幽默吐槽**
+      - `assets/sfx/twist_record_scratch.wav`（音量 `0.24~0.30`）：自我吐槽急刹、反转打断
+      - `assets/sfx/wyzowl/notifications/notification-error-soft.wav`（音量 `0.20~0.26`）：破立对比「❌常见误区」划掉
+      - `assets/sfx/humor_bruh.wav`（音量 `0.22~0.28`）：轻松自嘲、反差梗（克制使用）
+    - **7. 顿悟点亮 / 正解揭晓 / 结论升华**
+      - `assets/sfx/wyzowl/notifications/notification-success-chime.wav`（音量 `0.20~0.26`）：「✅高完播正解」揭晓、顿悟时刻
+      - `assets/sfx/wyzowl/shimmers/shimmer-short-soft.wav`（音量 `0.16~0.22`）：禅意/思想升华、金句微光浮现
+    - **8. 悬念铺垫 / 紧迫感 / 倒计时**
+      - `assets/sfx/wyzowl/risers-and-fallers/riser-2s-soft.wav`（音量 `0.18~0.24`）：黄金冷开场悬念拉升
+      - `assets/sfx/wyzowl/time/time-countdown.wav`（音量 `0.18~0.24`）：提问留白、限时思考、紧迫感
   - **高频速查（14 个，根目录）**：
     - 转场：`transition_whoosh.wav`、`transition_whip.wav`、`transition_page_turn.wav`、`transition_shutter.wav`
     - 强调：`emphasis_ding.wav`、`emphasis_click.wav`、`emphasis_switch.wav`、`emphasis_boomer.wav`
@@ -36,6 +70,12 @@ description: 使用 Remotion（React 视频编程框架）剪辑视频、自动�
     - 幽默：`humor_anime_wow.wav`、`humor_bruh.wav`、`humor_quack.wav`、`humor_xp_error.wav`
   - **扩展精品库 Wyzowl SFX Kit（320 个 CC0 1.0 原创 WAV，位于 `public/assets/sfx/wyzowl/<分类>/`）**：
     - 完整文件名清单见 `public/assets/sfx/SFX_CATALOG.md`（共 28 分类：转场 `whooshes`/`reverse-whooshes`/`swishes-and-zips`/`swipes`，弹出与动效 `pops`/`appear-and-vanish`/`bounce-spin-zoom`/`shape-changes`，电影张力 `booms-and-bass`/`cinematic-hits`/`impacts`/`risers-and-fallers`，知识与商业 `data`/`money`/`keyboard`/`writing-and-drawing`/`interface`/`notifications`/`digital`/`time`，氛围与拟音 `shimmers`/`celebration`/`logo-stings`/`foley`/`everyday-props`/`mechanical`/`phone`/`tones`）。
+  - **独立海量总库（`J:\Audio_SFX_Vault\`，共 8,430 个扩展音效，总索引见 `J:\Audio_SFX_Vault\MASTER_INDEX.md`）**：
+    - 如需特殊拟音/环境音/国内口播梗音，从总库按关键词检索后按需复制到 `public/assets/sfx/` 使用（不直接全量放进 `public/` 以免拖慢打包）：
+      - `free-sfx-library-main`（7,861 个 CC0，通过 `CATALOG.csv` 搜索）
+      - `ChrisWu132-video-sound-effects`（286 个 CC0 轻量 MP3）
+      - `weiyu-sfx-cue-main`（212 个国内剪映/抖音口播风，**禁商用**）
+      - `bryllim-fun-sfx`（71 个梗类反应音，附 `references/CATALOG.md`，**仅个人测试**）
 - **中文字体包（`public/assets/fonts/`，已全局注册到 `index.css` 与 `theme.ts`）**：
   - `FONT_FAMILY.display`：**得意黑（Smiley Sans）**（爆款口播花字、短视频大标题）
   - `FONT_FAMILY.kai`：**霞鹜文楷（LXGW WenKai）**（国风、书评、禅意金句）
