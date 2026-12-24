@@ -80,8 +80,27 @@ description: 使用 Remotion（React 视频编程框架）剪辑视频、自动�
   - `FONT_FAMILY.display`：**得意黑（Smiley Sans）**（爆款口播花字、短视频大标题）
   - `FONT_FAMILY.kai`：**霞鹜文楷（LXGW WenKai）**（国风、书评、禅意金句）
   - `FONT_FAMILY.sans` / `FONT_FAMILY.serif`：本机思源黑体 / 思源宋体
-- **本地离线氛围底乐（`public/assets/bgm/`，零版权风险，口播铺底建议 `volume={0.12~0.18}`）**：
-  - `zen_calm_pad.mp3`（禅意静心五声泛音）、`warm_story_pad.mp3`（温暖叙事垫音）、`tech_focus_pad.mp3`（极简科技/干货铺垫）
+- **本地离线精选 BGM 库（`public/assets/bgm/`，共 14 首纯音乐，已人工实听验收无人声，口播铺底建议 `volume={0.10~0.16}` + 人声闪避 Ducking，首尾 0.5~1.5s 淡入淡出）**：
+  - **1. 禅意哲学 / 东方静心 / 传统文化（觉醒体系、拆书、叶曼类）**：
+    - `assets/bgm/zen_guzheng_calm.mp3`（推荐 `0.10~0.14`）：纯古筝/琵琶拨弦+轻鼓，极度干净的东方禅意
+    - `assets/bgm/zen_calm_pad.mp3`（推荐 `0.10~0.14`）：极简五声泛音氛围垫音（适合需要极致安静的段落）
+  - **2. 知识干货 / AI 与效率 / 深度长口播**：
+    - `assets/bgm/lofi_time_tunnel.mp3`（推荐 `0.10~0.14`）：纯正高级 Lo-Fi 爵士电钢+轻鼓点，读书笔记/AI 教程天花板铺底
+    - `assets/bgm/tech_pulse_explain.mp3`（推荐 `0.10~0.14`）：现代科技感+稳定推进脉冲，适合逻辑拆解/思维模型
+    - `assets/bgm/tech_focus_pad.mp3`（推荐 `0.10~0.14`）：极简科技纯氛围垫音
+  - **3. 商业拆解 / 破立对比 / 小Lin说风节奏推进**：
+    - `assets/bgm/modern_upbeat_talk.mp3`（推荐 `0.10~0.15`）：轻快愉悦现代钢琴+轻律动，让干货听着不困
+    - `assets/bgm/growth_guitar_drive.mp3`（推荐 `0.11~0.15`）：温暖清脆吉他+轻鼓推进，个人成长/方法论拆解绝配
+    - `assets/bgm/chill_lazy_relax.mp3`（推荐 `0.10~0.14`）：轻快木琴/钢琴，适合日常知识分享、家庭教育、轻松科普
+  - **4. 深度成长 / 治愈共情 / 走心叙事**：
+    - `assets/bgm/piano_bright_inspire.mp3`（推荐 `0.12~0.16`）：清澈透亮、带希望感的现代流水钢琴，思维启发/成长感悟
+    - `assets/bgm/soft_piano_avec_soin.mp3`（推荐 `0.12~0.16`）：柔和治愈独奏钢琴
+    - `assets/bgm/warm_piano_touching.mp3`（推荐 `0.12~0.16`）：温暖走心抒情钢琴
+    - `assets/bgm/warm_story_pad.mp3`（推荐 `0.10~0.14`）：温暖叙事纯氛围垫音
+  - **5. 高能金句 / 励志升华 / 结尾破局**：
+    - `assets/bgm/uplifting_story_strings.mp3`（推荐 `0.14~0.18`）：大气恢弘的钢琴+弦乐渐强，结尾升华与破局宣言绝配
+  - **6. 悬念引入 / 痛点直击 / 黄金冷开场（前 15 秒）**：
+    - `assets/bgm/tension_deep_ambient.mp3`（推荐 `0.10~0.14`）：低沉克制、带深邃张力的慢弦乐+脉冲，前 15 秒抓人用
 - **本地离线 Lottie 矢量动态贴纸（`public/assets/stickers/`，配合 `@remotion/lottie`）**：
   - `pulse_ring.json`（聚焦脉冲环）、`sparkle_star.json`（闪烁星光）、`bounce_arrow.json`（弹跳指引箭头）
 - **6 套知识口播标准成品模板（`src/templates/`，均已注册到 `Root.tsx`，可独立使用或透明叠加在口播画面上）**：
