@@ -5,16 +5,16 @@ description: 使用 Remotion（React 视频编程框架）剪辑视频、自动�
 
 # Remotion 专业视频剪辑与生成工作流
 
-本机已将 Remotion 高配工作区部署在 U 盘（`J:\remotion-workspace`）以保护 C 盘空间。本 Skill 通过目录联接共享给 Antigravity、Claude Code、Codex 及其他读取 `.agents/skills` 的 Agent。
+本机已将 Remotion 高配工作区部署在 C 盘固态硬盘（`C:\Users\zhang\Documents\skills\remotion-workspace`），无需插 U 盘即可高速预览与渲染。本 Skill 通过目录联接共享给 Antigravity、Codex、WorkBuddy 及其他读取 `.agents/skills` 的 Agent。
 
 ## 1. 工作区结构与预装套件
 
-- **工作区根目录**: `J:\remotion-workspace`
-- **配置文件**: `J:\remotion-workspace\remotion.config.ts`（已启用 Tailwind CSS v4、JPEG 帧缓存、自动覆盖输出）
+- **工作区根目录**: `C:\Users\zhang\Documents\skills\remotion-workspace`
+- **配置文件**: `C:\Users\zhang\Documents\skills\remotion-workspace\remotion.config.ts`（已启用 Tailwind CSS v4、JPEG 帧缓存、自动覆盖输出）
 - **入口与注册**: `src/index.ts`、`src/Root.tsx`、`src/index.css`
 - **主题与规范预设**: `src/styles/theme.ts`（内置本机思源字体栈、`SPRING_PRESETS` 物理动效预设、16:9 / 9:16 规格与短视频安全区）
 - **素材与输出**: `public/`（放音视频图片，用 `staticFile('文件名')` 引用）→ `out/`（成品输出）
-- **临时目录**: `J:\remotion-workspace\.tmp\`（强制用于 `TEMP`/`TMP`，防止占满 C 盘）
+- **临时目录**: `C:\Users\zhang\Documents\skills\remotion-workspace\.tmp\`（强制用于 `TEMP`/`TMP`，防止占满 C 盘）
 - **预装核心套件（Remotion 精确锁版本 `4.0.550`）**:
   - `remotion`、`@remotion/cli`、`@remotion/media`（新版 `<Video>` / `<Audio>`）
   - `@remotion/tailwind-v4` + `tailwindcss`（现代排版、玻璃拟态、渐变与布局）
@@ -28,11 +28,14 @@ description: 使用 Remotion（React 视频编程框架）剪辑视频、自动�
   - `@remotion/motion-blur`（运动模糊）
   - `@remotion/noise`、`@remotion/paths`（有机噪声微晃与 SVG 路径描边）
   - `lucide-react`（极简矢量图标）、`zod`（Schema 参数化与 Studio 调参/批量出片）
-- **本地离线音效库（`public/assets/sfx/`，通过 `staticFile('assets/sfx/<文件名>')` 调用）**：
-  - **转场**：`transition_whoosh.wav`、`transition_whip.wav`、`transition_page_turn.wav`、`transition_shutter.wav`
-  - **强调**：`emphasis_ding.wav`、`emphasis_click.wav`、`emphasis_switch.wav`、`emphasis_boomer.wav`
-  - **转折**：`twist_record_scratch.wav`（黑胶急刹）、`twist_vine_boom.wav`（重音反转）
-  - **幽默**：`humor_anime_wow.wav`、`humor_bruh.wav`、`humor_quack.wav`、`humor_xp_error.wav`
+- **本地离线音效库（`public/assets/sfx/`，合计 334 个离线 WAV，通过 `staticFile('assets/sfx/<路径>')` 调用）**：
+  - **高频速查（14 个，根目录）**：
+    - 转场：`transition_whoosh.wav`、`transition_whip.wav`、`transition_page_turn.wav`、`transition_shutter.wav`
+    - 强调：`emphasis_ding.wav`、`emphasis_click.wav`、`emphasis_switch.wav`、`emphasis_boomer.wav`
+    - 转折：`twist_record_scratch.wav`（黑胶急刹）、`twist_vine_boom.wav`（重音反转）
+    - 幽默：`humor_anime_wow.wav`、`humor_bruh.wav`、`humor_quack.wav`、`humor_xp_error.wav`
+  - **扩展精品库 Wyzowl SFX Kit（320 个 CC0 1.0 原创 WAV，位于 `public/assets/sfx/wyzowl/<分类>/`）**：
+    - 完整文件名清单见 `public/assets/sfx/SFX_CATALOG.md`（共 28 分类：转场 `whooshes`/`reverse-whooshes`/`swishes-and-zips`/`swipes`，弹出与动效 `pops`/`appear-and-vanish`/`bounce-spin-zoom`/`shape-changes`，电影张力 `booms-and-bass`/`cinematic-hits`/`impacts`/`risers-and-fallers`，知识与商业 `data`/`money`/`keyboard`/`writing-and-drawing`/`interface`/`notifications`/`digital`/`time`，氛围与拟音 `shimmers`/`celebration`/`logo-stings`/`foley`/`everyday-props`/`mechanical`/`phone`/`tones`）。
 - **中文字体包（`public/assets/fonts/`，已全局注册到 `index.css` 与 `theme.ts`）**：
   - `FONT_FAMILY.display`：**得意黑（Smiley Sans）**（爆款口播花字、短视频大标题）
   - `FONT_FAMILY.kai`：**霞鹜文楷（LXGW WenKai）**（国风、书评、禅意金句）
@@ -78,16 +81,16 @@ description: 使用 Remotion（React 视频编程框架）剪辑视频、自动�
       ```
   - **长视频防中断分片续传渲染**：`.\scripts\render_chunked.ps1 -Composition "<Id>" -OutFile "out/<名>.mp4" -TotalFrames <总帧数>`（自动每 1000 帧切片落盘、断点续传、FFmpeg 无损拼接）
 
-> **环境铁律**：
-> 1. 若 `J:\` 盘未插入，先提示用户插上 U 盘（ZD512）。
-> 2. 所有终端命令前**必须先重定向临时目录到 U 盘**：
+> **环境说明**：
+> 1. 工作区已迁回 C 盘（`C:\Users\zhang\Documents\skills\remotion-workspace`），**无需插 U 盘**即可直接运行。
+> 2. 终端命令建议先切到工作区根目录，并使用本地 `.tmp` 作为临时目录：
 >    ```powershell
->    $env:TEMP = "J:\remotion-workspace\.tmp"; $env:TMP = "J:\remotion-workspace\.tmp"
->    Set-Location "J:\remotion-workspace"
+>    $env:TEMP = "C:\Users\zhang\Documents\skills\remotion-workspace\.tmp"; $env:TMP = "C:\Users\zhang\Documents\skills\remotion-workspace\.tmp"
+>    Set-Location "C:\Users\zhang\Documents\skills\remotion-workspace"
 >    ```
-> 3. 额外安装 `@remotion/*` 包时，必须精确锁定当前版本号并指定 U 盘 npm 缓存：
+> 3. 额外安装 `@remotion/*` 包时，精确锁定当前版本号即可：
 >    ```powershell
->    npm install --save-exact --cache "J:\remotion-workspace\.tmp\npm-cache" @remotion/<pkg>@4.0.550
+>    npm install --save-exact @remotion/<pkg>@4.0.550
 >    ```
 
 ## 2. 顶尖出片质量的 6 条核心原则
