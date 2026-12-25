@@ -139,6 +139,15 @@ description: 使用 Remotion（React 视频编程框架）剪辑视频、自动�
       .\scripts\prep_media.ps1 -InputFile "<原视频>" -OutName "<输出名>.mp4" -Grade warm
       ```
   - **长视频防中断分片续传渲染**：`.\scripts\render_chunked.ps1 -Composition "<Id>" -OutFile "out/<名>.mp4" -TotalFrames <总帧数>`（自动每 1000 帧切片落盘、断点续传、FFmpeg 无损拼接）
+  - **虚拟提问者一键配音与声学分层（Fish Audio 免费 `s3-pro-free`）**：
+    - 严禁未经明确授权调用付费 TTS；默认使用 `scripts/gen_question_voice.py` 调用 Fish Audio 免费模型 `s3-pro-free`（读取系统环境变量 `FISH_API_KEY`），自动叠加轻度「画外音/现场麦」EQ 与 `-3dB` 空间分层，输出精准时长。
+    - **成长 / 教育 / 修行固定搭档矩阵**：
+      - `--role podcast_female`（**主力搭档**，真人播客女 `923cea58c01545a497d4936a36c00214`）：个人成长、情绪觉察、日常口播
+      - `--role warm_parent`（**家长/共情视角**，温柔动听女声 `faccba1a8ac54016bcfc02761285e67f`）：家庭教育、亲子关系、疗愈共情
+      - `--role sharp_male`（**犀利追问/抬杠**，青年男声 `54bb123f256947d08eb184541793926d`）：破立对比、反常识观点、商业效率干货
+      - `--role wukong` / `--role daiyu`（**趣味彩蛋**，孙悟空/林黛玉）：寓言故事、轻松自嘲（偶尔点缀）
+    - **黄金参数**：单条提问控制在 **4~8 秒（15~35 字）**，句中用 `[break]` 制造停顿，提问结束到主讲人开口留 **0.35~0.5 秒** 黄金留白。
+    - 示例：`python scripts/gen_question_voice.py "老师，可真看到孩子考砸了，[break] 我心里就是忍不住慌啊！" --role podcast_female -o public/assets/sfx/q1.mp3`
 
 > **环境说明**：
 > 1. 工作区已迁回 C 盘（`C:\Users\zhang\Documents\skills\remotion-workspace`），**无需插 U 盘**即可直接运行。
